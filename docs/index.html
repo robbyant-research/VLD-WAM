@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#162b26">
+  <title>VLD-WAM</title>
+  <meta name="description" content="VLD-WAM learns visual latent dynamics across physical time to guide robot action learning with one feedforward visual pass. Explore the research film, policy rollouts, and experimental evidence.">
+  <meta property="og:title" content="VLD-WAM">
+  <meta property="og:description" content="Harnessing Visual Latent Dynamics for Action Learning. One visual pass. Dynamics-supervised actions.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://robbyant-research.github.io/VLD-WAM/assets/images/overview-poster.jpg">
+  <meta property="og:url" content="https://robbyant-research.github.io/VLD-WAM/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/site.css">
+  <link rel="stylesheet" href="./assets/css/research.css">
+  <script src="./assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="wordmark" href="#top" aria-label="VLD-WAM home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="10" width="17" height="17" rx="3"/><rect x="12" y="3" width="17" height="17" rx="3"/></svg>VLD-WAM</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="#top" aria-current="location">Overview</a><a href="#idea">Insight</a><a href="#demos">Demos</a><a href="#method">Method</a><a href="#evidence">Results</a><a href="#citation">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="top" aria-labelledby="paper-title">
+      <h1 id="paper-title">Beyond Generative Modeling:<span>Harnessing Visual Latent Dynamics for Action Learning</span></h1>
+      <details class="author-details" open><summary>Jiangyong Huang et al.<span>Robbyant · PKU · BIGAI</span></summary><div class="authors" aria-label="Authors">
+        <a href="https://huangjy-pku.github.io" target="_blank" rel="noopener">Jiangyong Huang<sup>1,2,3</sup></a>
+        <a href="https://scholar.google.com/citations?user=swN2J1QAAAAJ&amp;hl=en" target="_blank" rel="noopener">Yubin Hu<sup>1,†</sup></a>
+        <a href="https://lmy1001.github.io/liumengya" target="_blank" rel="noopener">Mengya Liu<sup>3</sup></a>
+        <a href="https://zhusongchun.net" target="_blank" rel="noopener">Song-Chun Zhu<sup>2,3</sup></a>
+        <a href="https://buzz-beater.github.io" target="_blank" rel="noopener">Baoxiong Jia<sup>3</sup></a>
+        <a href="https://siyuanhuang.com" target="_blank" rel="noopener">Siyuan Huang<sup>3,<svg class="mail-marker" viewBox="0 0 20 14" aria-label="Corresponding author"><path d="M1 1h18v12H1zM1 1l9 7 9-7"/></svg></sup></a>
+        <a href="https://xuenan.net" target="_blank" rel="noopener">Nan Xue<sup>1,<svg class="mail-marker" viewBox="0 0 20 14" aria-label="Corresponding author"><path d="M1 1h18v12H1zM1 1l9 7 9-7"/></svg></sup></a>
+      </div>
+      <p class="affiliations"><span><sup>1</sup> Robbyant</span><span><sup>2</sup> Peking University</span><span><sup>3</sup> BIGAI</span></p>
+      <p class="author-notes">† Project lead <span><svg class="mail-marker" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18v12H1zM1 1l9 7 9-7"/></svg> Corresponding authors</span></p></details>
+      <div class="resource-links">
+        <a class="button" href="https://arxiv.org/abs/2612.xxxxx" target="_blank" rel="noopener"><svg class="brand-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg>Paper</a>
+        <a class="button" href="https://github.com/robbyant-research/VLD-WAM" target="_blank" rel="noopener"><svg class="brand-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Code</a>
+        <a class="button" href="https://huggingface.co/datasets/Robbyant-Research/VLD-WAM-Data" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>Data</a>
+        <a class="button" href="https://huggingface.co/Robbyant-Research/VLD-WAM" target="_blank" rel="noopener" aria-label="Download four DiT-L checkpoints from Hugging Face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 0v10m9-5-9 5-9-5m9 5v10"/></svg>Model</a>
+      </div>
+    </section>
+
+    <section class="overview wide-container" id="overview" aria-label="VLD-WAM overview">
+      <div class="overview-screen">
+        <video id="overview-video" controls muted playsinline preload="none" poster="./assets/images/overview-poster.jpg" aria-label="VLD-WAM research overview: real policy executions, learning target, architecture, and results">
+          <source src="./assets/videos/overview.mp4" type="video/mp4">
+          <track src="./assets/videos/overview.vtt" kind="captions" srclang="en" label="English">
+          Your browser cannot play this video. <a href="./assets/videos/overview.mp4">Download the overview.</a>
+        </video>
+      </div>
+      <div class="film-chapters" role="group" aria-label="Jump to a video chapter">
+        <button type="button" data-seek="0" aria-current="true"><span>00:00</span>Overview</button>
+        <button type="button" data-seek="12"><span>00:12</span>Two time axes</button>
+        <button type="button" data-seek="25"><span>00:25</span>VLD target</button>
+        <button type="button" data-seek="38"><span>00:38</span>Coupled policy</button>
+        <button type="button" data-seek="56"><span>00:56</span>Results</button>
+        <button type="button" data-seek="70"><span>01:10</span>Takeaways</button>
+      </div>
+    </section>
+
+    <div class="container">
+      <p class="benchmark-training-note">VLD-WAM's performance across benchmarks <strong>without additional pretraining</strong></p>
+      <dl class="metrics" aria-label="Selected DiT-L manuscript results">
+        <div><dt>RoboCasa-GR1</dt><dd>82.2<span>%</span></dd><dd class="metric-note">24-task overall</dd></div>
+        <div><dt>Simpler-Env</dt><dd class="paired-metric">77.1<span>%</span><i>/</i>74.0<span>%</span></dd><dd class="metric-note">Google / WidowX visual-matching</dd></div>
+        <div><dt>LIBERO / LIBERO-Plus</dt><dd class="paired-metric">98.4<span>%</span><i>/</i>85.7<span>%</span></dd><dd class="metric-note">4-suite average / robustness overall</dd></div>
+        <div><dt>RoboTwin 2.0</dt><dd class="paired-metric">83.3<span>%</span><i>/</i>27.9<span>%</span></dd><dd class="metric-note">Clean-only 50-demo C2C / C2R</dd></div>
+      </dl>
+      <div class="abstract-section"><details class="quiet-details"><summary><span>Read the abstract</span><svg class="abstract-toggle" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/><path class="vertical" d="M8 3v10"/></svg></summary><div><p>World-action models seek to improve robot policies by generating future observations, but visual generative modeling is computationally costly and targets flow velocities along denoising trajectories rather than environmental changes relevant to robot actions. We therefore argue for directly learning visual latent dynamics (VLD), defined as feature differences across video frames in visual latent space. In this work, we propose VLD-WAM, featuring a feedforward visual stream that predicts VLD without denoising and guides robot action learning. A frozen visual teacher supplies the visual stream with current-frame features as inputs and cross-frame feature differences as prediction targets. VLD-WAM achieves strong performance across four manipulation benchmarks, including 82.2% success on RoboCasa-GR1 and 85.7% on LIBERO-Plus. Our analyses show that VLD outperforms current or future features as a prediction target, while feedforward prediction outperforms visual denoising as a modeling strategy. We also find that non-generative visual teachers rival generative VAEs and that, using the same VAE latents, our policy outperforms a large pretrained generative backbone. These results highlight VLD as a promising alternative to visual generative modeling for robot action learning.</p></div></details></div>
+    </div>
+
+<section class="section container research-section" id="idea" aria-labelledby="idea-title">
+<div class="research-heading"><div><p class="eyebrow">Insight</p><h2 id="idea-title">Visual dynamics for action learning</h2></div></div>
+<div class="time-comparison">
+<div class="time-column"><p class="concept-remark"><strong>Visual generative modeling:</strong> Generative WAMs commonly inherit visual denoising to model the joint distribution of video latents and actions. Despite the capacity for video-action joint learning, this formulation faces costly visual generation and limited visual-action synergy. Noise-time flow velocities do not directly reflect robot motion.</p>
+<article class="time-model noise-model"><div class="time-model-heading"><p>Noise time</p><h3>Visual generative modeling</h3></div><img class="time-plot" src="./assets/images/diagrams/noise-time.svg" alt="The original denoising curve connects epsilon noise to clean z t 1; an intermediate sample is labeled z t tau"><div class="time-model-footer"><div><strong>Noise-time velocity</strong><p>Flow-matching supervision<br>Fixed physical time</p></div><img src="./assets/images/math/concept-flow.svg" alt="The noise-time derivative points to its flow-matching target: clean latent z t 1 minus epsilon noise"></div></article></div>
+<div class="time-column"><p class="concept-remark"><strong>Visual latent dynamics:</strong> VLD-WAM goes beyond visual generative modeling by directly targeting differences between clean latents across physical time. In place of joint video-action flow matching, the visual stream predicts VLD in a feedforward pass rather than denoising, while the action stream attends to its dynamics-supervised representations.</p>
+<article class="time-model physical-model"><div class="time-model-heading"><p>Physical time</p><h3>Visual latent dynamics</h3></div><img class="time-plot" src="./assets/images/diagrams/physical-time.svg" alt="Current z t 1 and future z t plus delta 1 lie on the original smooth manifold, aligned to t and t plus delta on the physical-time axis"><div class="time-model-footer"><div><strong>Physical-time change</strong><p>Latent-difference supervision<br>Across clean latents</p></div><img src="./assets/images/math/concept-vld.svg" alt="The physical-time derivative motivates the target d t, defined as future clean latent minus current clean latent"></div></article></div>
+</div>
+</section>
+
+<section class="section container research-section" id="demos" aria-labelledby="dynamics-title">
+<span id="dynamics" class="anchor-alias" aria-hidden="true"></span>
+<div class="research-heading"><div><p class="eyebrow">VLD in robot video</p><h2 id="dynamics-title">Visualize latent change</h2></div></div>
+<div class="vld-domain-row"><div class="pill-group" role="group" aria-label="Choose a VLD domain"><button type="button" data-vld-domain="robocasa" aria-pressed="true">RoboCasa-GR1</button><button type="button" data-vld-domain="fractal" aria-pressed="false">Fractal</button><button type="button" data-vld-domain="bridge" aria-pressed="false">Bridge</button><button type="button" data-vld-domain="libero" aria-pressed="false">LIBERO</button><button type="button" data-vld-domain="robotwin" aria-pressed="false">RoboTwin 2.0</button></div><label class="select-label vld-teacher" for="vld-teacher"><span>Visual teacher</span><select id="vld-teacher"><option value="lingbot" selected>LingBot-Vision</option><option value="vjepa2_1">V-JEPA 2.1</option><option value="dino">DINOv3</option><option value="flux">FLUX.2 VAE</option><option value="wan">Wan2.2 VAE</option></select></label></div>
+<div class="vld-browser">
+<aside class="vld-choices"><p class="filter-label">Task</p><div class="vld-task-options" id="vld-task-options" role="group" aria-label="Choose a VLD task"><button type="button" data-vld-example="robocasa-basket" aria-pressed="true">Object transport</button><button type="button" data-vld-example="robocasa-milk" aria-pressed="false">Microwave placement</button><button type="button" data-vld-example="robocasa-drawer" aria-pressed="false">Drawer placement</button></div><div class="vld-map-choice"><p class="filter-label">Map</p><div class="segmented-control" role="group" aria-label="Choose the VLD map"><button type="button" data-vld-map="teacher" aria-pressed="true">Teacher target</button><button type="button" data-vld-map="predicted" aria-pressed="false">Prediction</button></div></div></aside>
+<div class="vld-player"><div class="vld-player-title"><h3 id="vld-task">Move the object from the cutting board to the basket</h3><span id="vld-setting">Demonstration replay</span></div><div class="vld-panel-labels"><span>Demonstration video</span><span id="vld-map-label">LingBot-Vision · VLD target</span></div><video id="vld-video" controls muted playsinline loop preload="none" poster="./assets/images/vld-motion/robocasa-basket-teacher.jpg" src="./assets/videos/vld-motion/robocasa-basket-teacher.mp4" aria-label="Synchronized demonstration video and LingBot-Vision latent-change target"></video><div class="vld-player-footer"><button type="button" class="playback-control" id="toggle-vld">Play</button><div class="map-legend"><span>Low</span><i aria-hidden="true"></i><span>High latent change</span></div></div></div>
+</div>
+<details class="quiet-details"><summary>How the synchronized maps are computed</summary><div><p>The left panel replays a dataset demonstration at its natural camera aspect ratio. The right shows the channel-wise L2 norm of the selected frozen visual teacher target or the policy-predicted latent difference over the action horizon, aligned to the same camera geometry. Predictions use current observations, the task instruction and robot state where configured.</p></div></details>
+</section>
+
+<section class="section tinted-section" id="rollouts" aria-labelledby="rollouts-title"><div class="container">
+<div class="section-heading"><div><p class="eyebrow">Manipulation across embodiments</p><h2 id="rollouts-title">Policy rollouts</h2></div><p>VLD-WAM policy evaluations across humanoid, single-arm and bimanual manipulation</p></div>
+<div class="gallery-toolbar"><div class="pill-group" role="group" aria-label="Choose a rollout benchmark"><button type="button" data-benchmark="robocasa" aria-pressed="true">RoboCasa-GR1</button><button type="button" data-benchmark="simpler" aria-pressed="false">Simpler-Env</button><button type="button" data-benchmark="libero" aria-pressed="false">LIBERO</button><button type="button" data-benchmark="plus" aria-pressed="false">LIBERO-Plus</button><button type="button" data-benchmark="robotwin" aria-pressed="false">RoboTwin 2.0</button></div><button type="button" class="autoplay-control" id="toggle-demos" aria-pressed="true">Autoplay on</button></div>
+<p class="gallery-context" id="gallery-context">Humanoid manipulation · GR1 · DiT-L · 1000-demo training</p>
+<div class="demo-grid" data-gallery="robocasa">
+<figure class="demo-card"><video controls muted playsinline loop preload="none" poster="./assets/images/demos/robocasa-basket.jpg" src="./assets/videos/demos/robocasa-basket.mp4" aria-label="VLD-WAM policy rollout: Transfer the object to the basket"></video><figcaption><span class="demo-kind">Object transport</span><h3>Transfer the object to the basket</h3></figcaption></figure>
+<figure class="demo-card"><video controls muted playsinline loop preload="none" poster="./assets/images/demos/robocasa-microwave.jpg" src="./assets/videos/demos/robocasa-microwave.mp4" aria-label="VLD-WAM policy rollout: Put the milk in the microwave and close it"></video><figcaption><span class="demo-kind">Articulated manipulation</span><h3>Put the milk in the microwave and close it</h3></figcaption></figure>
+<figure class="demo-card"><video controls muted playsinline loop preload="none" poster="./assets/images/demos/robocasa-drawer.jpg" src="./assets/videos/demos/robocasa-drawer.mp4" aria-label="VLD-WAM policy rollout: Put the cup in the drawer and close it"></video><figcaption><span class="demo-kind">Articulated manipulation</span><h3>Put the cup in the drawer and close it</h3></figcaption></figure>
+</div>
+<div class="demo-grid" data-gallery="simpler" hidden>
+<figure class="demo-card"><video controls muted playsinline loop preload="none" poster="./assets/images/demos/simpler-google.jpg" data-src="./assets/videos/demos/simpler-google.mp4" aria-label="VLD-WAM policy rollout: Pick up the can"></video><figcaption><span class="demo-kind">Google Robot</span><h3>Pick up the can</h3></figcaption></figure>
+<figure class="demo-card"><video controls muted playsinline loop preload="none" poster="./assets/images/demos/simpler-google-move.jpg" data-src="./assets/videos/demos/simpler-google-move.mp4" aria-label="VLD-WAM policy rollout: Move the bottle near the can"></video><figcaption><span class="demo-kind">Google Robot</span><h3>Move the bottle near the can</h3></figcaption></figure>
+<figure class="demo-card"><video controls muted playsinline loop preload="none" poster="./assets/images/demos/simpler-spoon.jpg" data-src="./assets/videos/demos/simpler-spoon.mp4" aria-label="VLD-WAM policy rollout: Place the spoon on the towel"></video><figcaption><span class="demo-kind">WidowX Robot</span><h3>Place the spoon on the towel</h3></figcaption></figure>
+</div>
+<div class="demo-grid" data-gallery="libero" hidden>
+<figure class="demo-card"><video controls muted playsinline loop preload="none" poster="./assets/images/demos/libero-bowl.jpg" data-src="./assets/videos/demos/libero-bowl.mp4" aria-label="VLD-WAM policy rollout: Place the black bowl on the plate"></video><figcaption><span class="demo-kind">Spatial grounding</span><h3>Place the black bowl on the plate</h3></figcaption></figure>
+<figure class="demo-card"><video controls muted playsinline loop preload="none" poster="./assets/images/demos/libero-drawer.jpg" data-src="./assets/videos/demos/libero-drawer.mp4" aria-label="VLD-WAM policy rollout: Open the middle drawer"></video><figcaption><span class="demo-kind">Goal following</span><h3>Open the middle drawer</h3></figcaption></figure>
+<figure class="demo-card"><video controls muted playsinline loop preload="none" poster="./assets/images/demos/libero-basket.jpg" data-src="./assets/videos/demos/libero-basket.mp4" aria-label="VLD-WAM policy rollout: Put both objects in the basket"></video><figcaption><span class="demo-kind">Long-horizon manipulation</span><h3>Put both objects in the basket</h3></figcaption></figure>
+</div>
+<div class="demo-grid" data-gallery="plus" hidden>
+<figure class="demo-card"><video controls muted playsinline loop preload="none" poster="./assets/images/demos/libero-plus-camera-rotation.jpg" data-src="./assets/videos/demos/libero-plus-camera-rotation.mp4" aria-label="VLD-WAM policy rollout: Place the black bowl on the plate under camera viewpoint"></video><figcaption><span class="demo-kind">Camera viewpoint</span><h3>Place the black bowl on the plate</h3></figcaption></figure>
+<figure class="demo-card"><video controls muted playsinline loop preload="none" poster="./assets/images/demos/libero-plus-background.jpg" data-src="./assets/videos/demos/libero-plus-background.mp4" aria-label="VLD-WAM policy rollout: Place the black bowl on the plate under background texture"></video><figcaption><span class="demo-kind">Background texture</span><h3>Place the black bowl on the plate</h3></figcaption></figure>
+<figure class="demo-card"><video controls muted playsinline loop preload="none" poster="./assets/images/demos/libero-plus-noise.jpg" data-src="./assets/videos/demos/libero-plus-noise.mp4" aria-label="VLD-WAM policy rollout: Place the black bowl on the plate under sensor noise"></video><figcaption><span class="demo-kind">Sensor noise</span><h3>Place the black bowl on the plate</h3></figcaption></figure>
+</div>
+<div class="demo-grid" data-gallery="robotwin" hidden>
+<figure class="demo-card"><video controls muted playsinline loop preload="none" poster="./assets/images/demos/robotwin-handover.jpg" data-src="./assets/videos/demos/robotwin-handover.mp4" aria-label="VLD-WAM policy rollout: Hand over the block"></video><figcaption><span class="demo-kind">C2C</span><h3>Hand over the block</h3></figcaption></figure>
+<figure class="demo-card"><video controls muted playsinline loop preload="none" poster="./assets/images/demos/robotwin-bowls.jpg" data-src="./assets/videos/demos/robotwin-bowls.mp4" aria-label="VLD-WAM policy rollout: Stack the bowls"></video><figcaption><span class="demo-kind">C2C</span><h3>Stack the bowls</h3></figcaption></figure>
+<figure class="demo-card"><video controls muted playsinline loop preload="none" poster="./assets/images/demos/robotwin-c2r-selected.jpg" data-src="./assets/videos/demos/robotwin-c2r-selected.mp4" aria-label="VLD-WAM policy rollout: Arrange the blocks in RGB order"></video><figcaption><span class="demo-kind">C2R</span><h3>Arrange the blocks in RGB order</h3></figcaption></figure>
+</div>
+</div></section>
+
+<section class="section method-section research-section" id="method" aria-labelledby="method-title"><div class="container">
+<div class="research-heading"><div><p class="eyebrow">Method</p><h2 id="method-title">Coupled dynamics and action learning</h2></div><p>Qwen3-VL-2B (VLM) + LingBot-Vision (visual teacher) + a compact DiT: a feedforward visual stream learns dynamics; an action stream extracts dynamics information from the visual stream for action prediction</p></div>
+<div class="policy-figure-scroll" role="region" aria-label="VLD-WAM policy diagram" tabindex="0"><img class="policy-diagram" src="./assets/images/diagrams/policy.svg" width="1768" height="698" loading="lazy" alt="Current observation and instruction condition feedforward visual prediction and action denoising; dynamics-action attention uses prefill during inference, and a frozen teacher supervises VLD"></div>
+<div class="policy-notes"><p><strong>Training:</strong> future teacher features supply training targets.</p><p><strong>Inference:</strong> the visual pathway remains active (prefill) while no future frames are needed.</p></div>
+<details class="quiet-details architecture-details"><summary>View the full architecture</summary><figure><a href="./assets/images/model.webp" target="_blank" rel="noopener"><img src="./assets/images/model.webp" alt="Full VLD-WAM architecture with the visual teacher, VLM context, mixture-of-transformers policy, joint attention and separate heads" width="2400" height="1170" loading="lazy"></a><figcaption>Separate experts, joint masked attention, and two learning objectives. Qwen3-VL supplies semantic context; optional robot state joins the clean context.</figcaption></figure></details>
+</div></section>
+
+<section class="section container research-section" id="evidence" aria-labelledby="evidence-title">
+<div class="research-heading"><div><p class="eyebrow">Controlled evidence</p><h2 id="evidence-title">VLD: target and strategy</h2></div><p>Controlled studies isolate the effects of dynamics supervision, prediction targets and visual strategies</p></div>
+<div class="controlled-studies">
+<article><p class="study-question">Does VLD supervision help?</p><h3>Supervise dynamics</h3><div class="study-bars"><div class="study-row"><span>Without VLD</span><div><i style="width:64.8%"></i></div><strong>64.8</strong></div><div class="study-row is-ours"><span>With VLD</span><div><i style="width:68.2%"></i></div><strong>68.2</strong></div></div></article>
+<article><p class="study-question">Which target is useful?</p><h3>Predict latent differences</h3><div class="study-bars"><div class="study-row"><span>Current latents</span><div><i style="width:63.8%"></i></div><strong>63.8</strong></div><div class="study-row"><span>Future latents</span><div><i style="width:66.9%"></i></div><strong>66.9</strong></div><div class="study-row is-ours"><span>Latent difference</span><div><i style="width:68.2%"></i></div><strong>68.2</strong></div></div></article>
+<article><p class="study-question">How should VLD be modeled?</p><h3>Use feedforward prediction</h3><div class="study-bars"><div class="study-row"><span>Visual denoising</span><div><i style="width:62.7%"></i></div><strong>62.7</strong></div><div class="study-row is-ours"><span>Feedforward</span><div><i style="width:68.2%"></i></div><strong>68.2</strong></div></div></article>
+</div><p class="research-note">Success rate (%) · RoboCasa-GR1 · 100-demo training · DiT-B. All bars use a 0–100 scale.</p>
+<div class="teacher-study"><div><p class="eyebrow">Visual teachers</p><h3>Non-generative visual teachers</h3><p>Cross-frame visual latent differences support robot action learning. Self-supervised visual teachers like LingBot-Vision and V-JEPA 2.1 perform competitively with generative VAEs.</p></div><figure><a href="./assets/images/teacher-study.webp" target="_blank" rel="noopener"><img src="./assets/images/teacher-study.webp" width="2000" height="1479" loading="lazy" alt="Paper visual-teacher comparison: LingBot-Vision 68.2%, V-JEPA 2.1 68.2%, FLUX.2 VAE 68.7%, alongside semantic, geometric and other visual teachers"></a></figure></div>
+<div class="pretraining-study"><div><p class="eyebrow">Pretrained DiT backbone</p><h3>Can the VAE's pretrained DiT add more?</h3><p>Pretrained weights learned through denoising (DN) can benefit feedforward (FF) dynamics prediction, but retaining visual denoising can offset their benefit. <span class="model-name">VLD-WAM</span> with a much smaller DiT trained from scratch still performs better, underscoring the importance of the modeling objective.</p></div><div class="pretraining-table"><div class="table-scroll" role="region" aria-label="Contribution of pretrained DiT" tabindex="0"><table><caption>RoboCasa-GR1 · 100-demo training · FLUX.2 VAE latents<br>FF: feedforward latent differences · DN: future-latent denoising</caption><colgroup><col style="width:46%"><col style="width:18%"><col style="width:18%"><col style="width:18%"></colgroup><thead><tr><th scope="col">Configuration</th><th scope="col">Art. (6)</th><th scope="col">PnP (18)</th><th scope="col">Overall (24)</th></tr></thead><tbody><tr class="ours-table"><th scope="row">VLD-WAM, FF, scratch</th><td>66.0</td><td>69.6</td><td>68.7</td></tr><tr><th scope="row">FLUX.2, FF, scratch</th><td>59.7</td><td>55.2</td><td>56.3</td></tr><tr><th scope="row">FLUX.2, FF, pretrained</th><td>65.0</td><td>66.3</td><td>66.0</td></tr><tr><th scope="row">FLUX.2, DN, pretrained</th><td>58.0</td><td>55.3</td><td>56.0</td></tr></tbody></table></div></div></div>
+</section>
+
+<section class="section tinted-section research-section" id="results" aria-labelledby="results-title"><div class="container">
+<div class="research-heading"><div><p class="eyebrow">Manipulation benchmarks</p><h2 id="results-title">Performance across tasks and embodiments</h2></div></div>
+<div class="results-explorer"><div class="result-toolbar"><div class="result-tabs pill-group" role="group" aria-label="Compare benchmark"><button type="button" data-result="robocasa" aria-pressed="true">RoboCasa-GR1</button><button type="button" data-result="simpler" aria-pressed="false">Simpler-Env</button><button type="button" data-result="libero" aria-pressed="false">LIBERO</button><button type="button" data-result="plus" aria-pressed="false">LIBERO-Plus</button><button type="button" data-result="robotwin" aria-pressed="false">RoboTwin 2.0</button></div><p class="training-setting">Training from scratch in specific domains</p></div><div class="results-topline"><div><h3 id="result-chart-title">RoboCasa-GR1</h3><p id="result-chart-setting">1000-demo training · 24 tasks · overall success (%)</p></div><span class="chart-unit">Success rate (%)</span></div><div id="comparison-chart" class="comparison-chart" role="img" aria-label="RoboCasa-GR1 reported success rates"></div></div>
+<details class="quiet-details full-results"><summary>Complete results</summary><div class="table-scroll" role="region" aria-label="Full benchmark results" tabindex="0"><table><caption>Success rates (%) · DiT-B and DiT-L use the same pretrained VLM and frozen LingBot-Vision teacher.</caption><thead><tr><th scope="col">Benchmark</th><th scope="col">Setting</th><th scope="col">DiT-B</th><th scope="col">DiT-L</th></tr></thead><tbody>
+          <tr><th scope="row">RoboCasa-GR1</th><td>100-demo training</td><td>68.2</td><td>72.3</td></tr><tr><th scope="row">RoboCasa-GR1</th><td>1000-demo training</td><td>80.4</td><td>82.2</td></tr><tr><th scope="row">Simpler · Google</th><td>Visual matching · four-task average</td><td>82.5</td><td>77.1</td></tr><tr><th scope="row">Simpler · WidowX</th><td>Visual matching · four-task average</td><td>65.6</td><td>74.0</td></tr><tr><th scope="row">LIBERO</th><td>Four-suite average</td><td>98.4</td><td>98.4</td></tr><tr><th scope="row">LIBERO-Plus</th><td>Seven perturbation categories · overall</td><td>82.1</td><td>85.7</td></tr><tr><th scope="row">RoboTwin 2.0</th><td>50 clean demos / task · C2C</td><td>81.2</td><td>83.3</td></tr><tr><th scope="row">RoboTwin 2.0</th><td>50 clean demos / task · C2R</td><td>23.9</td><td>27.9</td></tr>
+        </tbody></table></div></details>
+<div class="efficiency-study" aria-labelledby="efficiency-title">
+<div class="efficiency-heading"><h3 id="efficiency-title">Inference efficiency</h3><button type="button" class="comparison-toggle" id="toggle-efficiency" aria-expanded="false" aria-controls="efficiency-baselines">Show full comparison</button></div>
+<div class="table-scroll" role="region" aria-label="Inference efficiency comparison" tabindex="0"><table class="efficiency-table"><caption>RTX 5880 Ada · 224 × 224 RGB · language · 76D state · 8 × 47D action chunk<br>Parameters cover resident inference modules. V/A: visual/action sampling iterations.</caption><thead><tr><th scope="col">Method</th><th scope="col">V/A</th><th scope="col">Params (B)</th><th scope="col">Memory (GiB)</th><th scope="col">Latency (ms)</th><th scope="col">TFLOPs</th></tr></thead><tbody><tr class="ours-table"><th scope="row">VLD-WAM · DiT-B</th><td>0 / 4</td><td>2.61</td><td>4.92</td><td>54.8</td><td>0.73</td></tr><tr class="ours-table"><th scope="row">VLD-WAM · DiT-L</th><td>0 / 4</td><td>3.11</td><td>5.82</td><td>57.6</td><td>0.80</td></tr></tbody><tbody id="efficiency-baselines" hidden><tr><th scope="row">LingBot-VA</th><td>3 / 10</td><td>5.79</td><td>12.00</td><td>769.5</td><td>18.82</td></tr><tr><th scope="row">Fast-WAM</th><td>0 / 10</td><td>6.73</td><td>12.66</td><td>234.0</td><td>1.46</td></tr><tr><th scope="row">ImageWAM</th><td>0 / 4</td><td>4.60</td><td>9.04</td><td>66.8</td><td>2.29</td></tr><tr><th scope="row">NowWAM</th><td>0 / 4</td><td>4.55</td><td>8.94</td><td>61.8</td><td>2.29</td></tr><tr><th scope="row">VLA-JEPA</th><td>0 / 4</td><td>2.28</td><td>4.30</td><td>42.5</td><td>0.55</td></tr><tr><th scope="row">DIAL</th><td>0 / 4</td><td>3.65</td><td>6.90</td><td>55.6</td><td>1.06</td></tr></tbody></table></div></div>
+
+
+</div></section>
+
+    <section class="section container citation-section" id="citation" aria-labelledby="citation-title">
+      <div class="citation"><div class="citation-header"><h2 id="citation-title">Citation</h2><button type="button" id="copy-citation">Copy BibTeX</button></div><pre><code id="bibtex">@article{huang2026vldwam,
+  title={Beyond Generative Modeling: Harnessing Visual Latent Dynamics for Action Learning},
+  author={Huang, Jiangyong and Hu, Yubin and Liu, Mengya and Zhu, Song-Chun and Jia, Baoxiong and Huang, Siyuan and Xue, Nan},
+  journal={arXiv preprint arXiv:2612.xxxxx},
+  year={2026}
+}</code></pre><p id="copy-status" role="status"></p></div>
+    </section>
+  </main>
+  <footer class="site-footer container"><a class="wordmark" href="#top">VLD-WAM</a><span>Robbyant · PKU · BIGAI</span></footer>
+</body>
+</html>

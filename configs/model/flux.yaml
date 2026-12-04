@@ -1,0 +1,38 @@
+# @package _global_
+
+model_name: flux
+run_id: vldwam_${model_name}_${data_name}_${framework.vision_teacher.family}
+framework:
+  name: VLD_WAM_FLUX
+  vision_teacher:
+    family: flux
+    checkpoint: /path/to/weights/FLUX.2-klein-base-4B   # TBD
+    input_size: 256
+  text_encoder:
+    checkpoint: /path/to/weights/Qwen3-4B   # TBD
+    max_length: 512
+  visual_dynamics:
+    grid_size: 16
+    target_by_objective:
+      ff: diff
+      denoise: goal
+    derivation: ${framework.visual_dynamics.target_by_objective.${framework.action_model.objective}}
+    loss_type: hybrid
+    cosine_loss_weight: 1.0
+  action_model:
+    backend: flux
+    architecture: mot
+    pretrained: true
+    objective: ff
+    checkpoint: /path/to/weights/FLUX.2-klein-base-4B   # TBD
+    hidden_size: 1024
+    action_mlp_ratio: 4.0
+    gradient_checkpointing: false
+    repeated_diffusion_steps: 1
+    noise_beta_alpha: 1.5
+    noise_beta_beta: 1.0
+    noise_s: 0.999
+    num_inference_timesteps: 4
+trainer:
+  loss_weights:
+    video: ${trainer.loss_weights.latent}

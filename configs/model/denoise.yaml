@@ -1,0 +1,47 @@
+# @package _global_
+
+model_name: denoise
+framework:
+  name: VLD_WAM_DENOISE
+  vision_teacher:
+    family: lingbot
+    checkpoint: /path/to/weights/lingbot-vision-vit-large   # TBD
+    input_size: 256
+  visual_dynamics:
+    derivation: goal
+    grid_size: 8
+  vlm:
+    family: qwen
+    checkpoint: /path/to/weights/Qwen3-VL-2B-Instruct   # TBD
+    attn_implementation: flash_attention_2
+    prompt: Your task is {instruction}. Given your observation, infer the latent visual dynamics.
+    input_size: 256
+  action_model:
+    backend: gr00t
+    architecture: dynamics_action
+    current_obs_to_dit_input: true
+    context_causal_action_attention: true
+    type: DiT-B
+    hidden_size: 1024
+    condition_width: 1024
+    add_pos_embed: true
+    max_seq_len: 1024
+    repeated_diffusion_steps: 4
+    noise_beta_alpha: 1.5
+    noise_beta_beta: 1.0
+    noise_s: 0.999
+    num_timestep_buckets: 1000
+    num_inference_timesteps: 4
+    diffusion_model_cfg:
+      dropout: 0.2
+      final_dropout: true
+      interleave_self_attention: true
+      norm_type: ada_norm
+      num_layers: 16
+      shared_layers: -4
+      output_dim: ${framework.action_model.hidden_size}
+      positional_embeddings: null
+    action_attend_dynamics: false
+trainer:
+  learning_rate:
+    vlm: 1.0e-05

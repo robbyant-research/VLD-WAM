@@ -1,0 +1,39 @@
+# @package _global_
+
+data_name: robocasa
+framework:
+  image_resize_mode: gr1_crop_force_resize
+  vision_teacher:
+    max_num_views: 1
+    num_frames: 9
+  action_model:
+    action_dim: 29
+    state_dim: 58
+    video_frame_stride: 1
+    action_horizon: 8
+    action_execution: 8
+datasets:
+  action_data:
+    data_root_dir: /path/to/data/robocasa-gr1   # TBD
+    data_mix: robocasa_gr1_24
+    augment_wrist_eef: true
+    episode_slice: null
+    delete_pause_frames: false
+    absolute_action_padding: first_last
+    with_state: true
+    state_normalization: sin_cos
+    action_normalization: mean_std
+    video_augmentation:
+      enabled: true
+      recipe: weak
+      p: 1.0
+      color_jitter:
+        brightness: 0.3
+        contrast: 0.4
+        saturation: 0.5
+        hue: 0.08
+      crop_scale: [0.95, 1.0]
+      gamma_range: [1.0, 1.0]
+      exposure_ev: [0.0, 0.0]
+      noise_std: 0.0
+      rotation_degrees: 0.0

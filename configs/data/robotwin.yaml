@@ -1,0 +1,48 @@
+# @package _global_
+
+data_name: robotwin
+framework:
+  concat_multi_camera: robotwin
+  image_resize_mode: force_resize
+  vision_teacher:
+    input_size: [384, 320]
+    max_num_views: 3
+    num_frames: 9
+  visual_dynamics:
+    secondary_view_weight: 0.1
+    grid_size: ${framework.visual_dynamics.grid_by_backend.${framework.action_model.backend}}
+    grid_by_backend:
+      gr00t: [12, 10]
+      flux: [24, 20]  # Native stride-16 VAE grid.
+  vlm:
+    input_size: [384, 320]
+  action_model:
+    action_dim: 14
+    state_dim: 14
+    video_frame_stride: 2
+    action_horizon: 16
+    action_execution: 16
+datasets:
+  action_data:
+    data_root_dir: /path/to/data/robotwin   # TBD
+    data_mix: robotwin_clean
+    delete_pause_frames: true
+    absolute_action_padding: first_last
+    with_state: true
+    state_normalization: mean_std
+    action_normalization: mean_std
+    video_augmentation:
+      enabled: true
+      recipe: strong
+      wrist_noise_crop_rot: false
+      p: 1.0
+      color_jitter:
+        brightness: 0.3
+        contrast: 0.4
+        saturation: 0.5
+        hue: 0.08
+      crop_scale: [0.95, 1.0]
+      gamma_range: [0.8, 1.25]
+      exposure_ev: [-0.25, 0.25]
+      noise_std: 0.015
+      rotation_degrees: 0.0

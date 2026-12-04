@@ -1,0 +1,37 @@
+# @package _global_
+
+data_name: simpler
+framework:
+  image_resize_mode: force_resize
+  vision_teacher:
+    max_num_views: 1
+    num_frames: 9
+  action_model:
+    action_dim: 7
+    state_dim: 8
+    video_frame_stride: 1
+    action_horizon: 8
+    action_execution: 8
+datasets:
+  action_data:
+    data_root_dir: /path/to/data/simpler   # TBD
+    data_mix: simpler
+    delete_pause_frames: false
+    absolute_action_padding: zero
+    with_state: false
+    state_normalization: q99
+    action_normalization: q99
+    video_augmentation:
+      enabled: true
+      recipe: weak
+      p: 1.0
+      color_jitter:
+        brightness: 0.3
+        contrast: 0.4
+        saturation: 0.5
+        hue: 0.08
+      crop_scale: [0.95, 1.0]
+      gamma_range: [1.0, 1.0]
+      exposure_ev: [0.0, 0.0]
+      noise_std: 0.0
+      rotation_degrees: 0.0

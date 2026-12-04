@@ -1,0 +1,7 @@
+defaults:
+  - base
+  - model: ff
+  - data: robocasa
+  - _self_
+trainer:
+  max_train_steps: 160000

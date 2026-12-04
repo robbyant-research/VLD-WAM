@@ -1,0 +1,9 @@
+# @package _global_
+
+defaults:
+  - robocasa
+  - _self_
+data_name: robocasa100
+datasets:
+  action_data:
+    episode_slice: 100

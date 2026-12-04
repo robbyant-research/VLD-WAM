@@ -1,0 +1,38 @@
+# @package _global_
+
+data_name: libero
+framework:
+  vision_teacher:
+    max_num_views: 2
+    num_frames: 9
+  visual_dynamics:
+    secondary_view_weight: 0.1
+  action_model:
+    action_dim: 7
+    state_dim: 8
+    video_frame_stride: 1
+    action_horizon: 8
+    action_execution: 8
+datasets:
+  action_data:
+    data_root_dir: /path/to/data/libero   # TBD
+    data_mix: libero_all
+    delete_pause_frames: false
+    with_state: true
+    state_normalization: min_max
+    action_normalization: min_max
+    video_augmentation:
+      recipe: strong
+      enabled: true
+      wrist_noise_crop_rot: false
+      p: 0.65
+      color_jitter:
+        brightness: 0.3
+        contrast: 0.3
+        saturation: 0.25
+        hue: 0.04
+      gamma_range: [0.8, 1.25]
+      exposure_ev: [-0.25, 0.25]
+      noise_std: 0.015
+      crop_scale: [0.92, 1.0]
+      rotation_degrees: 8.0

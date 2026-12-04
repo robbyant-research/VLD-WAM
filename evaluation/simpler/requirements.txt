@@ -1,0 +1,18 @@
+numpy==1.24.4
+opencv-python==4.9.0.80
+sapien==2.2.2
+gymnasium==0.29.1
+scipy==1.15.3
+transforms3d==0.4.2
+trimesh==4.12.2
+# Preserve Ruckig's pre-0.10 scikit-build configuration when building its sdist.
+ruckig==0.17.3 --config-settings=minimum-version=0.9
+setuptools<81
+omegaconf>=2.3,<3
+msgpack>=1.0,<2
+websockets==13.1
+pillow>=9
+imageio>=2.34,<3
+imageio-ffmpeg>=0.5
+PyYAML>=6,<7
+tqdm>=4.66,<5

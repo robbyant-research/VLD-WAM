@@ -1,0 +1,43 @@
+# @package _global_
+
+hydra:
+  run:
+    dir: ${run_root_dir}/${run_id}
+  output_subdir: null  # Resolved config is saved by rank zero.
+
+run_root_dir: /path/to/output   # TBD
+dit_sizes: {DiT-B: b, DiT-L: l}
+run_id: vldwam_${model_name}_${data_name}_${framework.vision_teacher.family}_${dit_sizes.${framework.action_model.type}}
+seed: 42
+wandb:
+  entity: null   # TBD
+  project: vld-wam
+trainer:
+  max_train_steps: 40000
+  warmup_ratio: 0.05
+  save_interval: 10000
+  eval_interval: 100
+  learning_rate:
+    base: 0.0001
+  lr_scheduler_type: cosine_with_min_lr
+  scheduler_specific_kwargs:
+    min_lr: 1.0e-06
+  loss_weights:
+    action: 1.0
+    latent: 0.5
+  logging_interval: 10
+  gradient_clipping: 1.0
+  gradient_accumulation_steps: 1
+  optimizer:
+    betas: [0.9, 0.95]
+    eps: 1.0e-08
+    weight_decay: 0.01
+  resume_from_checkpoint: latest
+  pretrained_checkpoint: null
+datasets:
+  action_data:
+    per_device_batch_size: 32
+    num_workers: 8
+    balance_dataset_weights: false
+    step_sampling: uniform_steps
+    max_retries: 10
